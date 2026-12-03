@@ -2,6 +2,7 @@ name: MAZE
 on: pull_request
 permissions:
   contents: read
+  actions: read
 jobs:
   maze:
     uses: SousaTrashBin/Maze/.github/workflows/check.yml@main

@@ -1,0 +1,24 @@
+name: MAZE calibration
+on:
+  workflow_dispatch:
+    inputs:
+      meter:
+        description: none measures CPU time on GitHub; rapl measures energy on your own computer
+        type: choice
+        options: [none, rapl]
+        default: none
+permissions:
+  contents: read
+jobs:
+  calibrate:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    uses: SousaTrashBin/Maze/.github/workflows/calibrate.yml@main
+    with:
+      setup: .maze/run.sh build
+      up: .maze/run.sh up
+      prepare: .maze/run.sh warm
+      workload: .maze/run.sh load
+      down: .maze/run.sh down
+      compose-project: petclinic-energy
+      meter: ${{ inputs.meter }}
+      runner: ${{ inputs.meter == 'rapl' && '["self-hosted","maze-energy"]' || '"ubuntu-latest"' }}
