@@ -74,6 +74,7 @@ class OwnerResource {
      */
     @GetMapping
     public List<Owner> findAll() {
+        log.debug("{} owners", ownerRepository.findAll().size());
         return ownerRepository.findAll();
     }
 
