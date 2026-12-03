@@ -1,0 +1,7 @@
+name: MAZE
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  maze:
+    uses: SousaTrashBin/Maze/.github/workflows/check.yml@sousa/easy-check
