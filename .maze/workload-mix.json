@@ -1,0 +1,19 @@
+{
+  "requests": {
+    "spring-petclinic-api-gateway GET /api/gateway/owners/{ownerId}": 480,
+    "spring-petclinic-api-gateway POST /fallback": 240,
+    "spring-petclinic-customers-service GET /owners": 240,
+    "spring-petclinic-customers-service POST /owners": 240,
+    "spring-petclinic-customers-service GET /owners/{ownerId}": 240,
+    "spring-petclinic-customers-service PUT /owners/{ownerId}": 240,
+    "spring-petclinic-customers-service GET /petTypes": 240,
+    "spring-petclinic-customers-service POST /owners/{ownerId}/pets": 240,
+    "spring-petclinic-customers-service GET /owners/*/pets/{petId}": 240,
+    "spring-petclinic-customers-service PUT /owners/*/pets/{petId}": 240,
+    "spring-petclinic-vets-service GET /vets": 480,
+    "spring-petclinic-visits-service POST /owners/*/pets/{petId}/visits": 240,
+    "spring-petclinic-visits-service GET /owners/*/pets/{petId}/visits": 240,
+    "spring-petclinic-visits-service GET /pets/visits": 240
+  },
+  "databases": {}
+}

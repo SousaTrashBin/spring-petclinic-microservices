@@ -1,0 +1,28 @@
+# The services MAZE measures. Names match the source folders; databases are in memory.
+x-app: &app
+  deploy: {resources: {limits: {memory: 768M}}}
+  depends_on:
+    config-server: {condition: service_healthy}
+    discovery-server: {condition: service_healthy}
+services:
+  config-server:
+    image: springcommunity/spring-petclinic-config-server
+    healthcheck: {test: [CMD, curl, -fsS, "http://localhost:8888"], interval: 5s, timeout: 5s, retries: 20, start_period: 30s}
+  discovery-server:
+    image: springcommunity/spring-petclinic-discovery-server
+    healthcheck: {test: [CMD, curl, -fsS, "http://localhost:8761/actuator/health"], interval: 5s, timeout: 5s, retries: 20, start_period: 30s}
+    depends_on:
+      config-server: {condition: service_healthy}
+  spring-petclinic-customers-service:
+    <<: *app
+    image: springcommunity/spring-petclinic-customers-service
+  spring-petclinic-visits-service:
+    <<: *app
+    image: springcommunity/spring-petclinic-visits-service
+  spring-petclinic-vets-service:
+    <<: *app
+    image: springcommunity/spring-petclinic-vets-service
+  spring-petclinic-api-gateway:
+    <<: *app
+    image: springcommunity/spring-petclinic-api-gateway
+    ports: ["127.0.0.1:8080:8080"]
